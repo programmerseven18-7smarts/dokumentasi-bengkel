@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dokumentasi Sistem Auto7 Bengkel</title>
+  <style>
+    :root {
+      --brand-25: #f4f7ff;
+      --brand-50: #eef3ff;
+      --brand-100: #dce7ff;
+      --brand-500: #465fff;
+      --brand-600: #3641f5;
+      --brand-700: #2a31d8;
+      --ink: #101828;
+      --text: #344054;
+      --muted: #667085;
+      --line: #e4e7ec;
+      --page: #f6f8fc;
+      --surface: #ffffff;
+      --success: #12b76a;
+      --info: #0ba5ec;
+      --warning: #f79009;
+      --danger: #f04438;
+      --shadow: 0 16px 40px rgba(16, 24, 40, 0.08);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .home-view {
+      min-height: 100vh;
+      padding: 32px 20px 56px;
+    }
+
+    .home-shell {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--brand-500);
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(70, 95, 255, 0.25);
+    }
+
+    .doc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      padding: 8px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .doc-pill span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .hero-copy {
+      display: flex;
+      min-height: 390px;
+      flex-direction: column;
+      justify-content: center;
+      padding: 34px 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--brand-600);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin-top: 0;
+      color: var(--ink);
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 18px;
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero-copy p {
+      max-width: 720px;
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .primary-action,
+    .secondary-action,
+    .back-home,
+    .mobile-back {
+      cursor: pointer;
+      border-radius: var(--radius);
+      border: 0;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .primary-action {
+      background: var(--brand-500);
+      color: #fff;
+      padding: 13px 18px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(70, 95, 255, 0.24);
+    }
+
+    .secondary-action {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      padding: 13px 18px;
+      font-weight: 700;
+    }
+
+    .primary-action:hover,
+    .secondary-action:hover,
+    .doc-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .flow-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .flow-card h2 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .flow-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .flow-chain {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flow-node {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 14px;
+    }
+
+    .flow-node small {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .flow-node b {
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .flow-arrow {
+      width: 2px;
+      height: 18px;
+      margin-left: 22px;
+      background: var(--line);
+    }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 18px;
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-size: 22px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .doc-card {
+      min-height: 180px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--brand-500);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 22px;
+      text-align: left;
+      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .doc-card:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .doc-card.inventory {
+      border-top-color: var(--success);
+    }
+
+    .doc-card.purchase {
+      border-top-color: var(--warning);
+    }
+
+    .doc-card.finance {
+      border-top-color: #039855;
+    }
+
+    .doc-card.service {
+      border-top-color: var(--info);
+    }
+
+    .doc-number {
+      display: block;
+      margin-bottom: 18px;
+      color: #d0d5dd;
+      font-size: 36px;
+      font-weight: 900;
+    }
+
+    .doc-card h2 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .doc-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .doc-view {
+      display: grid;
+      min-height: 100vh;
+      grid-template-columns: 280px minmax(0, 1fr);
+      background: var(--surface);
+    }
+
+    .sidebar {
+      height: 100vh;
+      overflow-y: auto;
+      border-right: 1px solid var(--line);
+      background: #fff;
+      position: sticky;
+      top: 0;
+    }
+
+    .sidebar-head {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+      padding: 20px;
+    }
+
+    .back-home {
+      width: 100%;
+      background: var(--brand-50);
+      color: var(--brand-700);
+      padding: 12px;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .sidebar-nav {
+      padding: 14px;
+    }
+
+    .sidebar-link {
+      display: block;
+      width: 100%;
+      cursor: pointer;
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      padding: 12px;
+      color: var(--text);
+      text-align: left;
+      font-size: 14px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.active {
+      background: var(--brand-50);
+      color: var(--brand-700);
+      font-weight: 800;
+    }
+
+    .doc-main {
+      height: 100vh;
+      overflow-y: auto;
+      padding: 34px 24px 80px;
+      background: #fff;
+    }
+
+    .mobile-back {
+      display: none;
+      margin-bottom: 20px;
+      background: var(--brand-50);
+      color: var(--brand-700);
+      padding: 10px 14px;
+      font-weight: 800;
+    }
+
+    .content {
+      width: min(940px, 100%);
+      margin: 0 auto;
+    }
+
+    .doc-section {
+      animation: fadeIn 0.2s ease;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--brand-600);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .doc-section h2 {
+      margin-bottom: 16px;
+      font-size: 34px;
+      line-height: 1.2;
+    }
+
+    .doc-section h3 {
+      margin-top: 34px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .doc-section h4 {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .doc-section p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .doc-section ul,
+    .doc-section ol {
+      color: var(--muted);
+      line-height: 1.7;
+      padding-left: 22px;
+    }
+
+    .doc-section li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      border-radius: 6px;
+      background: var(--brand-50);
+      color: var(--brand-700);
+      padding: 2px 6px;
+      font-size: 0.9em;
+    }
+
+    pre {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      background: #101828;
+      color: #f9fafb;
+      padding: 18px;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: var(--brand-25);
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .note,
+    .warning-box {
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 18px 0;
+      line-height: 1.7;
+    }
+
+    .note {
+      border: 1px solid var(--brand-100);
+      background: var(--brand-25);
+      color: var(--brand-700);
+    }
+
+    .warning-box {
+      border: 1px solid #fedf89;
+      background: #fffaeb;
+      color: #b54708;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .mini-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 16px;
+    }
+
+    .mini-panel p {
+      margin-bottom: 0;
+    }
+
+    .flow-panel {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .flow-step {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: #fff;
+    }
+
+    .step-badge {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--brand-50);
+      color: var(--brand-700);
+      font-weight: 900;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .tag {
+      border-radius: 999px;
+      background: var(--brand-50);
+      color: var(--brand-700);
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .metric-strip,
+      .card-grid,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        min-height: auto;
+        padding: 12px 0;
+      }
+
+      .doc-view {
+        display: block;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .doc-main {
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .mobile-back {
+        display: inline-flex;
+      }
+    }
+
+    @media print {
+      .home-view,
+      .sidebar,
+      .mobile-back {
+        display: none !important;
+      }
+
+      .doc-view {
+        display: block !important;
+      }
+
+      .doc-main {
+        height: auto;
+        overflow: visible;
+        padding: 0;
+      }
+
+      .doc-section {
+        display: block !important;
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="home-view" class="home-view">
+    <div class="home-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">A7</div>
+          <div>
+            <div>Auto7 Bengkel</div>
+            <small style="color: var(--muted); font-weight: 600;">Dokumentasi Alur Sistem</small>
+          </div>
+        </div>
+        <div class="doc-pill"><span></span> Versi demo operasional bengkel</div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Panduan Sistem</p>
+          <h1>Dokumentasi alur kerja Auto7 untuk bengkel mobil.</h1>
+          <p>
+            Dokumen ini menjelaskan cara sistem bekerja dari master data, booking servis,
+            work order, HPP bahan dan jasa, stok keluar, invoice, pembayaran, sampai laporan.
+            Fokusnya adalah pemahaman alur operasional dan fungsi menu untuk demo pengguna.
+          </p>
+          <div class="action-row">
+            <button class="primary-action" onclick="openDoc('sec-overview')">Mulai Baca</button>
+            <button class="secondary-action" onclick="openDoc('sec-demo')">Lihat Skenario Demo</button>
+          </div>
+        </div>
+
+        <div class="flow-card">
+          <h2>Alur utama bengkel</h2>
+          <p>Urutan proses yang paling aman untuk didemokan ke user.</p>
+          <div class="flow-chain">
+            <div class="flow-node"><small>Fondasi</small><b>Master pelanggan, kendaraan, jasa, bahan, mekanik</b></div>
+            <div class="flow-arrow"></div>
+            <div class="flow-node"><small>Awal transaksi</small><b>Booking / jadwal servis</b></div>
+            <div class="flow-arrow"></div>
+            <div class="flow-node"><small>Pekerjaan</small><b>Work order berisi jasa, bahan, HPP, dan estimasi laba</b></div>
+            <div class="flow-arrow"></div>
+            <div class="flow-node"><small>Stok</small><b>Stok keluar servis otomatis saat WO diposting</b></div>
+            <div class="flow-arrow"></div>
+            <div class="flow-node"><small>Tagihan</small><b>Invoice dari WO, pembayaran, piutang</b></div>
+            <div class="flow-arrow"></div>
+            <div class="flow-node"><small>Evaluasi</small><b>Riwayat servis, laporan stok, laporan keuangan</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="metric-strip" aria-label="Ringkasan dokumentasi">
+        <div class="metric"><strong>7</strong><span>Bagian dokumentasi utama</span></div>
+        <div class="metric"><strong>6</strong><span>Kelompok menu sistem</span></div>
+        <div class="metric"><strong>11</strong><span>Prefix nomor transaksi</span></div>
+        <div class="metric"><strong>1</strong><span>Alur demo utama end-to-end</span></div>
+      </section>
+
+      <section class="card-grid" aria-label="Daftar dokumentasi">
+        <button class="doc-card" onclick="openDoc('sec-overview')">
+          <span class="doc-number">01</span>
+          <h2>Gambaran Umum</h2>
+          <p>Tujuan sistem, peran pengguna, dan peta modul Auto7.</p>
+        </button>
+        <button class="doc-card" onclick="openDoc('sec-master')">
+          <span class="doc-number">02</span>
+          <h2>Master Data</h2>
+          <p>Data dasar bengkel: pelanggan, kendaraan, mekanik, jasa, bahan, supplier, dan pembayaran.</p>
+        </button>
+        <button class="doc-card service" onclick="openDoc('sec-service')">
+          <span class="doc-number">03</span>
+          <h2>Servis & WO</h2>
+          <p>Booking, check-in, work order, HPP, stok keluar otomatis, invoice dari WO.</p>
+        </button>
+        <button class="doc-card inventory" onclick="openDoc('sec-inventory')">
+          <span class="doc-number">04</span>
+          <h2>Inventory</h2>
+          <p>Sparepart, stok masuk, stok keluar, mutasi, stok minimum, dan ledger stok.</p>
+        </button>
+        <button class="doc-card purchase" onclick="openDoc('sec-purchase')">
+          <span class="doc-number">05</span>
+          <h2>Pembelian</h2>
+          <p>Purchase order, penerimaan barang, retur pembelian, dan update stok.</p>
+        </button>
+        <button class="doc-card finance" onclick="openDoc('sec-finance')">
+          <span class="doc-number">06</span>
+          <h2>Keuangan</h2>
+          <p>Invoice, pembayaran, kas bank, piutang, dan status tagihan.</p>
+        </button>
+        <button class="doc-card" onclick="openDoc('sec-demo')">
+          <span class="doc-number">07</span>
+          <h2>Demo & Kontrol</h2>
+          <p>Skenario demo, laporan, status transaksi, permission, dan batasan tahap berikutnya.</p>
+        </button>
+      </section>
+    </div>
+  </div>
+
+  <div id="doc-view" class="doc-view hidden">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <button class="back-home" onclick="goHome()">Kembali ke Ringkasan</button>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-link" data-target="sec-overview" onclick="openDoc('sec-overview')">01. Gambaran Umum</button>
+        <button class="sidebar-link" data-target="sec-master" onclick="openDoc('sec-master')">02. Master Data</button>
+        <button class="sidebar-link" data-target="sec-service" onclick="openDoc('sec-service')">03. Servis & Work Order</button>
+        <button class="sidebar-link" data-target="sec-inventory" onclick="openDoc('sec-inventory')">04. Inventory & Stok</button>
+        <button class="sidebar-link" data-target="sec-purchase" onclick="openDoc('sec-purchase')">05. Pembelian</button>
+        <button class="sidebar-link" data-target="sec-finance" onclick="openDoc('sec-finance')">06. Keuangan</button>
+        <button class="sidebar-link" data-target="sec-demo" onclick="openDoc('sec-demo')">07. Demo & Kontrol</button>
+      </nav>
+    </aside>
+
+    <main class="doc-main">
+      <button class="mobile-back" onclick="goHome()">Kembali ke Ringkasan</button>
+      <div class="content">
+        <section id="sec-overview" class="doc-section hidden">
+          <p class="section-kicker">Bagian 01</p>
+          <h2>Gambaran Umum Sistem</h2>
+          <p>
+            Auto7 adalah sistem manajemen bengkel mobil untuk membantu operasional harian:
+            pencatatan pelanggan dan kendaraan, booking servis, work order, pemakaian bahan,
+            perhitungan HPP, invoice, pembayaran, inventory, pembelian, dan laporan.
+          </p>
+
+          <h3>Tujuan Sistem</h3>
+          <ul>
+            <li>Mengurangi input berulang antara booking, work order, stok, dan invoice.</li>
+            <li>Mencatat pekerjaan bengkel secara rapi dari awal sampai selesai.</li>
+            <li>Menghitung HPP bahan, HPP jasa, HPP biaya tambahan, dan estimasi laba.</li>
+            <li>Menjaga stok sparepart/bahan tetap tercatat melalui transaksi stok.</li>
+            <li>Menyediakan laporan servis, stok, dan keuangan untuk owner atau admin.</li>
+          </ul>
+
+          <h3>Peta Modul</h3>
+          <table>
+            <thead>
+              <tr><th>Modul</th><th>Fungsi Utama</th><th>Hasil</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dashboard</td><td>Melihat ringkasan aktivitas bengkel.</td><td>Angka cepat untuk monitoring.</td></tr>
+              <tr><td>Servis</td><td>Booking, antrian, work order, reminder, riwayat.</td><td>Pekerjaan bengkel tercatat.</td></tr>
+              <tr><td>Inventory</td><td>Kelola sparepart, stok masuk, stok keluar, mutasi.</td><td>Stok dan nilai persediaan terkontrol.</td></tr>
+              <tr><td>Pembelian</td><td>PO, penerimaan barang, retur pembelian.</td><td>Barang masuk dari supplier tercatat.</td></tr>
+              <tr><td>Keuangan</td><td>Invoice, pembayaran, piutang, kas bank.</td><td>Tagihan dan uang masuk/keluar tercatat.</td></tr>
+              <tr><td>Master Data</td><td>Data referensi pelanggan, kendaraan, jasa, supplier, dll.</td><td>Transaksi lebih cepat dan konsisten.</td></tr>
+              <tr><td>Laporan</td><td>Laporan servis, stok, dan keuangan.</td><td>Evaluasi performa bengkel.</td></tr>
+              <tr><td>Pengaturan</td><td>User, role, permission, audit log.</td><td>Akses sistem terkontrol.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Peran Pengguna</h3>
+          <table>
+            <thead>
+              <tr><th>Role</th><th>Tanggung Jawab</th><th>Menu yang Umum Dipakai</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Owner</td><td>Memantau performa bengkel, laba, piutang, stok, dan laporan.</td><td>Dashboard, laporan, keuangan.</td></tr>
+              <tr><td>Admin</td><td>Mengelola booking, work order, master data, pembelian, dan inventory.</td><td>Servis, inventory, pembelian, master data.</td></tr>
+              <tr><td>Mekanik</td><td>Melihat pekerjaan, status WO, bahan yang dipakai, dan catatan pekerjaan.</td><td>Servis dan work order.</td></tr>
+              <tr><td>Kasir</td><td>Membuat invoice, menerima pembayaran, dan memantau piutang.</td><td>Keuangan dan invoice.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="note">
+            Sistem sekarang sudah cocok untuk demo MVP operasional bengkel. Modul detail body repair seperti
+            foto before/after, area kerusakan panel, dan quotation formal dapat menjadi tahap berikutnya.
+          </div>
+        </section>
+
+        <section id="sec-master" class="doc-section hidden">
+          <p class="section-kicker">Bagian 02</p>
+          <h2>Master Data</h2>
+          <p>
+            Master data adalah data dasar yang dipakai transaksi. Data ini sebaiknya disiapkan sebelum demo,
+            agar saat membuat booking atau work order operator tinggal memilih data yang sudah tersedia.
+          </p>
+
+          <h3>Kelompok Master</h3>
+          <table>
+            <thead>
+              <tr><th>Menu</th><th>Isi Data</th><th>Dipakai Untuk</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pelanggan</td><td>Nama, nomor HP, email, alamat, status.</td><td>Booking, work order, invoice, piutang, riwayat.</td></tr>
+              <tr><td>Kendaraan</td><td>Plat nomor, merk, tipe, tahun, warna, nomor rangka, nomor mesin.</td><td>Menentukan unit mobil yang dikerjakan.</td></tr>
+              <tr><td>Mekanik</td><td>Nama mekanik, kontak, spesialisasi, status.</td><td>Assign jadwal dan work order.</td></tr>
+              <tr><td>Supplier</td><td>Nama supplier, kontak, alamat, produk utama.</td><td>Pembelian sparepart dan bahan.</td></tr>
+              <tr><td>Jasa Servis</td><td>Nama jasa, kategori, harga jual, HPP jasa, estimasi menit.</td><td>Item pekerjaan di work order dan invoice.</td></tr>
+              <tr><td>Paket Servis</td><td>Kumpulan jasa dan bahan dengan harga paket.</td><td>Template pekerjaan. Saat ini masih referensi, belum otomatis masuk WO.</td></tr>
+              <tr><td>Sparepart</td><td>Bahan/sparepart, stok, harga beli, harga jual, kategori, satuan, lokasi.</td><td>HPP bahan, stok keluar, pembelian, invoice.</td></tr>
+              <tr><td>Kategori dan Satuan</td><td>Kategori sparepart, kategori jasa, satuan barang.</td><td>Merapikan filter dan klasifikasi data.</td></tr>
+              <tr><td>Lokasi Stok</td><td>Gudang, rak, atau lokasi penyimpanan.</td><td>Mutasi stok dan laporan stok.</td></tr>
+              <tr><td>Merk Kendaraan</td><td>Brand mobil dan jenis kendaraan.</td><td>Data kendaraan pelanggan.</td></tr>
+              <tr><td>Alasan Retur dan Kondisi Barang</td><td>Referensi retur dan kondisi penerimaan.</td><td>Retur pembelian dan penerimaan barang.</td></tr>
+              <tr><td>Metode Pembayaran</td><td>Cash, transfer, QRIS, kartu, dan lainnya.</td><td>Pembayaran invoice.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Pelanggan dan Kendaraan</h3>
+          <p>
+            Secara database, kendaraan menempel ke pelanggan. Satu pelanggan dapat memiliki lebih dari satu mobil.
+            Di transaksi servis, sistem memakai picker gabungan <strong>Pelanggan & Kendaraan</strong> supaya operator
+            cukup memilih satu konteks mobil pelanggan, lalu pelanggan dan kendaraan ikut otomatis.
+          </p>
+
+          <h3>HPP di Master</h3>
+          <p>
+            HPP adalah harga pokok atau modal pekerjaan. Untuk bengkel mobil, HPP dapat berasal dari bahan
+            seperti dempul, cat, amplas, sparepart, jasa vendor, atau biaya internal tertentu. Master sparepart
+            menyimpan harga beli sebagai HPP bahan. Master jasa servis menyimpan HPP jasa.
+          </p>
+
+          <pre><code>Contoh:
+Harga jual jasa cat panel  = Rp 800.000
+HPP jasa / vendor          = Rp 250.000
+Harga jual bahan cat       = Rp 300.000
+HPP bahan cat dan dempul   = Rp 125.000
+Estimasi laba kotor        = (800.000 + 300.000) - (250.000 + 125.000)</code></pre>
+
+          <div class="warning-box">
+            Master kendaraan tetap tersedia sebagai registry. Namun untuk alur kerja harian, pengguna sebaiknya
+            mulai dari pelanggan atau picker pelanggan dan kendaraan, agar tidak terasa seperti input data ganda.
+          </div>
+        </section>
+
+        <section id="sec-service" class="doc-section hidden">
+          <p class="section-kicker">Bagian 03</p>
+          <h2>Servis dan Work Order</h2>
+          <p>
+            Modul servis adalah pusat pekerjaan bengkel. Alurnya dimulai dari booking atau jadwal, masuk ke work
+            order, mencatat jasa dan bahan, menghitung HPP, lalu menghasilkan stok keluar dan invoice.
+          </p>
+
+          <h3>Menu Servis</h3>
+          <table>
+            <thead>
+              <tr><th>Menu</th><th>Fungsi</th><th>Catatan Alur</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Antrian & Jadwal</td><td>Membuat booking servis, check-in, melihat jadwal harian.</td><td>Dari status check-in, user dapat membuat WO dari booking.</td></tr>
+              <tr><td>Work Order</td><td>Mencatat pekerjaan aktual bengkel.</td><td>Berisi jasa, bahan/sparepart, biaya tambahan, HPP, laba, status pekerjaan.</td></tr>
+              <tr><td>Riwayat Servis</td><td>Arsip otomatis dari WO selesai atau batal.</td><td>Bukan menu input baru.</td></tr>
+              <tr><td>Reminder Servis</td><td>Mencatat follow up pelanggan.</td><td>Dipakai untuk pengingat servis berikutnya atau follow up pekerjaan.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Alur Booking ke Work Order</h3>
+          <div class="flow-panel">
+            <div class="flow-step">
+              <div class="step-badge">1</div>
+              <div><h4>Buat Booking</h4><p>Admin memilih pelanggan dan kendaraan, tanggal, jam, jasa awal, mekanik, dan keluhan.</p></div>
+            </div>
+            <div class="flow-step">
+              <div class="step-badge">2</div>
+              <div><h4>Check-in</h4><p>Saat mobil datang, status booking diubah menjadi <code>DATANG</code>.</p></div>
+            </div>
+            <div class="flow-step">
+              <div class="step-badge">3</div>
+              <div><h4>Buat WO dari Booking</h4><p>Data pelanggan, kendaraan, keluhan, jasa awal, mekanik, tanggal, dan jam otomatis terbawa ke form WO.</p></div>
+            </div>
+            <div class="flow-step">
+              <div class="step-badge">4</div>
+              <div><h4>Booking Ditutup</h4><p>Setelah WO dibuat dari booking, jadwal ditandai selesai agar tidak dibuat ulang.</p></div>
+            </div>
+          </div>
+
+          <h3>Isi Work Order</h3>
+          <table>
+            <thead>
+              <tr><th>Bagian</th><th>Input</th><th>Hasil Hitung</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Informasi Servis</td><td>No WO, tanggal, pelanggan dan kendaraan, mekanik, estimasi selesai, keluhan.</td><td>Konteks pekerjaan.</td></tr>
+              <tr><td>Pekerjaan Jasa</td><td>Jasa servis, estimasi menit, HPP jasa, harga jual.</td><td>Total jasa, HPP jasa, laba jasa.</td></tr>
+              <tr><td>Bahan dan Sparepart</td><td>Bahan/sparepart, qty, satuan, HPP satuan, harga jual.</td><td>Total bahan, HPP bahan, laba bahan.</td></tr>
+              <tr><td>Biaya Tambahan</td><td>Vendor, towing, transport, overhead khusus.</td><td>Total biaya tambahan, HPP biaya tambahan, laba.</td></tr>
+              <tr><td>Ringkasan</td><td>Otomatis dari item WO.</td><td>Grand total, total HPP, estimasi laba, margin.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Status Work Order</h3>
+          <table>
+            <thead>
+              <tr><th>Status</th><th>Makna</th><th>Aksi Berikutnya</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>DRAFT</code></td><td>WO masih disiapkan.</td><td>Bisa diedit atau dihapus.</td></tr>
+              <tr><td><code>ANTRI</code></td><td>WO sudah diposting dan masuk antrean.</td><td>Mulai dikerjakan.</td></tr>
+              <tr><td><code>DIKERJAKAN</code></td><td>Mobil sedang ditangani.</td><td>Update status sesuai progress.</td></tr>
+              <tr><td><code>MENUNGGU_PART</code></td><td>Pekerjaan tertahan karena bahan/sparepart.</td><td>Tunggu stok atau pembelian.</td></tr>
+              <tr><td><code>SELESAI</code></td><td>Pekerjaan selesai.</td><td>Buat invoice jika belum ada.</td></tr>
+              <tr><td><code>BATAL</code></td><td>WO dibatalkan.</td><td>Masuk arsip riwayat.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Koneksi ke Stok dan Invoice</h3>
+          <pre><code>Post Work Order
+  -> Validasi stok bahan/sparepart cukup
+  -> Buat Work Order ANTRI
+  -> Jika ada bahan/sparepart:
+       buat Stok Keluar SERVIS otomatis
+       kurangi stok sparepart
+       buat Stok Ledger KELUAR
+  -> Invoice dibuat dari detail WO
+  -> Riwayat servis muncul saat WO selesai atau batal</code></pre>
+
+          <h3>HPP dan Laba</h3>
+          <p>
+            Work order menyimpan HPP jasa, HPP bahan/sparepart, HPP biaya tambahan, total HPP, dan estimasi laba.
+            HPP bahan diambil dari harga modal/harga beli sparepart saat item dipilih, namun masih bisa disesuaikan
+            pada WO jika ada kondisi khusus.
+          </p>
+        </section>
+
+        <section id="sec-inventory" class="doc-section hidden">
+          <p class="section-kicker">Bagian 04</p>
+          <h2>Inventory dan Stok</h2>
+          <p>
+            Modul inventory mencatat barang bengkel seperti sparepart, dempul, cat, thinner, amplas, dan bahan lain.
+            Setiap pergerakan stok harus masuk sebagai stok masuk, stok keluar, mutasi, atau transaksi otomatis dari WO.
+          </p>
+
+          <h3>Menu Inventory</h3>
+          <table>
+            <thead>
+              <tr><th>Menu</th><th>Fungsi</th><th>Catatan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sparepart</td><td>Master barang/bahan bengkel.</td><td>Menyimpan stok, harga beli/HPP, harga jual, satuan, supplier, lokasi.</td></tr>
+              <tr><td>Stok Masuk</td><td>Mencatat barang masuk manual.</td><td>Bisa dari pembelian atau koreksi manual.</td></tr>
+              <tr><td>Stok Keluar</td><td>Mencatat barang keluar.</td><td>Untuk servis normal dibuat otomatis dari WO. Form manual dipakai untuk koreksi.</td></tr>
+              <tr><td>Mutasi Stok</td><td>Memindahkan barang antar lokasi.</td><td>Tidak mengubah total stok, hanya lokasi.</td></tr>
+              <tr><td>Stok Minimum</td><td>Melihat barang yang stoknya sudah rendah.</td><td>Menjadi dasar pembelian ulang.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Alur Stok Servis</h3>
+          <pre><code>WO berisi bahan/sparepart
+  -> WO diposting
+  -> Sistem cek stok cukup
+  -> Buat stok keluar SERVIS otomatis
+  -> Stok sparepart berkurang
+  -> Ledger mencatat qty keluar dan HPP
+  -> Laporan stok dan HPP servis ikut terupdate</code></pre>
+
+          <h3>Kapan Pakai Stok Keluar Manual?</h3>
+          <ul>
+            <li>Koreksi stok karena barang rusak/hilang.</li>
+            <li>Pemakaian internal non-WO.</li>
+            <li>Penjualan sparepart langsung tanpa servis.</li>
+            <li>Retur atau kebutuhan operasional khusus.</li>
+          </ul>
+
+          <div class="note">
+            Untuk demo servis, jangan mulai dari stok keluar manual. Mulai dari WO, isi bahan, lalu post WO agar
+            stok keluar servis terbentuk otomatis.
+          </div>
+        </section>
+
+        <section id="sec-purchase" class="doc-section hidden">
+          <p class="section-kicker">Bagian 05</p>
+          <h2>Pembelian</h2>
+          <p>
+            Modul pembelian dipakai untuk mencatat proses pengadaan barang dari supplier, mulai dari rencana
+            pembelian, barang diterima, sampai retur jika ada masalah.
+          </p>
+
+          <h3>Menu Pembelian</h3>
+          <table>
+            <thead>
+              <tr><th>Menu</th><th>Fungsi</th><th>Output</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Purchase Order</td><td>Membuat pesanan barang ke supplier.</td><td>Nomor PO, supplier, item pesanan, estimasi datang.</td></tr>
+              <tr><td>Penerimaan Barang</td><td>Mencatat barang yang sudah datang.</td><td>Stok bertambah dan harga beli barang dapat diperbarui.</td></tr>
+              <tr><td>Retur Pembelian</td><td>Mengembalikan barang dari penerimaan.</td><td>Stok berkurang dan retur tercatat.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Alur PO ke Stok</h3>
+          <pre><code>Purchase Order DRAFT
+  -> DIKIRIM
+  -> Penerimaan Barang
+  -> Qty diterima menambah stok
+  -> Stok Ledger MASUK
+  -> PO menjadi DITERIMA jika semua item selesai</code></pre>
+
+          <h3>Retur Pembelian</h3>
+          <p>
+            Retur pembelian dibuat jika barang yang diterima bermasalah, salah kirim, rusak, atau tidak sesuai.
+            Sistem membatasi qty retur agar tidak melebihi qty yang diterima dan memeriksa stok cukup sebelum
+            stok dikurangi.
+          </p>
+        </section>
+
+        <section id="sec-finance" class="doc-section hidden">
+          <p class="section-kicker">Bagian 06</p>
+          <h2>Keuangan</h2>
+          <p>
+            Modul keuangan mengubah pekerjaan bengkel menjadi tagihan, mencatat pembayaran, mengelola piutang,
+            dan memantau kas bank.
+          </p>
+
+          <h3>Menu Keuangan</h3>
+          <table>
+            <thead>
+              <tr><th>Menu</th><th>Fungsi</th><th>Catatan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Invoice</td><td>Membuat tagihan dari WO atau input manual.</td><td>Invoice dari WO mengambil jasa, bahan, dan biaya tambahan.</td></tr>
+              <tr><td>Pembayaran</td><td>Mencatat pembayaran customer.</td><td>Mengubah status invoice dan piutang.</td></tr>
+              <tr><td>Kas & Bank</td><td>Mencatat transaksi kas masuk/keluar.</td><td>Bisa otomatis dari pembayaran atau manual.</td></tr>
+              <tr><td>Piutang</td><td>Memantau sisa tagihan customer.</td><td>Terhubung dengan invoice dan pembayaran.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Alur Invoice dari WO</h3>
+          <pre><code>Work Order selesai / siap tagih
+  -> Buat Invoice dari WO
+  -> Item jasa, bahan, biaya tambahan masuk invoice
+  -> Invoice status BELUM_LUNAS
+  -> Piutang dibuat
+  -> Pembayaran masuk
+  -> Invoice menjadi SEBAGIAN atau LUNAS
+  -> Kas bank bertambah jika akun kas dipilih</code></pre>
+
+          <h3>Status Invoice dan Piutang</h3>
+          <table>
+            <thead>
+              <tr><th>Status</th><th>Makna</th><th>Kondisi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>DRAFT</code></td><td>Invoice belum diposting.</td><td>Masih bisa dicek.</td></tr>
+              <tr><td><code>BELUM_LUNAS</code></td><td>Belum ada pembayaran.</td><td>Terbayar 0.</td></tr>
+              <tr><td><code>SEBAGIAN</code></td><td>Sudah bayar sebagian.</td><td>Masih ada sisa tagihan.</td></tr>
+              <tr><td><code>LUNAS</code></td><td>Sudah lunas.</td><td>Sisa tagihan 0.</td></tr>
+              <tr><td><code>BATAL</code></td><td>Invoice dibatalkan.</td><td>Dipakai untuk koreksi.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Hubungan HPP dan Keuangan</h3>
+          <p>
+            Invoice berisi nilai jual ke customer. HPP dan estimasi laba tetap berasal dari work order dan laporan
+            servis. Dengan begitu owner dapat membandingkan pendapatan, modal bahan/jasa, dan laba kotor.
+          </p>
+        </section>
+
+        <section id="sec-demo" class="doc-section hidden">
+          <p class="section-kicker">Bagian 07</p>
+          <h2>Skenario Demo, Laporan, dan Kontrol</h2>
+          <p>
+            Bagian ini dapat dipakai saat mempresentasikan sistem ke user. Urutannya dibuat agar alur terasa natural
+            dan tidak terlihat seperti input data berulang.
+          </p>
+
+          <h3>Skenario Demo Utama</h3>
+          <ol>
+            <li>Buka dashboard untuk memperlihatkan ringkasan aktivitas bengkel.</li>
+            <li>Buka master pelanggan, tunjukkan pelanggan punya kendaraan.</li>
+            <li>Buka Antrian & Jadwal, buat booking servis baru.</li>
+            <li>Ubah status booking menjadi check-in atau <code>DATANG</code>.</li>
+            <li>Klik <strong>Buat WO</strong> dari booking.</li>
+            <li>Tunjukkan data pelanggan, kendaraan, keluhan, jasa awal, mekanik, tanggal, dan jam otomatis terbawa.</li>
+            <li>Tambahkan bahan seperti dempul, cat, amplas, atau sparepart.</li>
+            <li>Tunjukkan HPP bahan, HPP jasa, grand total, estimasi laba, dan margin.</li>
+            <li>Post work order.</li>
+            <li>Buka stok keluar, tunjukkan stok keluar servis otomatis dari WO.</li>
+            <li>Kembali ke detail WO, klik Buat Invoice dari WO.</li>
+            <li>Tunjukkan invoice dan piutang.</li>
+            <li>Jika perlu, input pembayaran dan tunjukkan status invoice berubah.</li>
+            <li>Buka Riwayat Servis untuk melihat arsip WO selesai atau batal.</li>
+          </ol>
+
+          <h3>Menu Laporan</h3>
+          <div class="split">
+            <div class="mini-panel">
+              <h4>Laporan Servis</h4>
+              <p>Melihat performa work order, pendapatan servis, HPP, laba, status pekerjaan, pelanggan, dan kendaraan.</p>
+            </div>
+            <div class="mini-panel">
+              <h4>Laporan Stok</h4>
+              <p>Melihat posisi stok, stok minimum, nilai persediaan, dan pergerakan bahan/sparepart.</p>
+            </div>
+            <div class="mini-panel">
+              <h4>Laporan Keuangan</h4>
+              <p>Melihat invoice, pembayaran, piutang, kas masuk, kas keluar, dan saldo kas bank.</p>
+            </div>
+            <div class="mini-panel">
+              <h4>Dashboard</h4>
+              <p>Ringkasan cepat pekerjaan bengkel, stok kritis, dan status transaksi terbaru.</p>
+            </div>
+          </div>
+
+          <h3>Pengaturan dan Kontrol Akses</h3>
+          <table>
+            <thead>
+              <tr><th>Menu</th><th>Fungsi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pengguna</td><td>Mengelola akun user yang bisa login ke sistem.</td></tr>
+              <tr><td>Role & Hak Akses</td><td>Mengatur permission berdasarkan modul dan aksi.</td></tr>
+              <tr><td>Audit Log</td><td>Melihat catatan aktivitas penting seperti create, update, post, cancel, dan delete.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Prefix Nomor Transaksi</h3>
+          <table>
+            <thead>
+              <tr><th>Prefix</th><th>Transaksi</th><th>Modul</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>JDW</code></td><td>Jadwal servis</td><td>Servis</td></tr>
+              <tr><td><code>WO</code></td><td>Work order</td><td>Servis</td></tr>
+              <tr><td><code>SK</code></td><td>Stok keluar</td><td>Inventory</td></tr>
+              <tr><td><code>SM</code></td><td>Stok masuk</td><td>Inventory</td></tr>
+              <tr><td><code>MT</code></td><td>Mutasi stok</td><td>Inventory</td></tr>
+              <tr><td><code>PO</code></td><td>Purchase order</td><td>Pembelian</td></tr>
+              <tr><td><code>PB</code></td><td>Penerimaan barang</td><td>Pembelian</td></tr>
+              <tr><td><code>RB</code></td><td>Retur pembelian</td><td>Pembelian</td></tr>
+              <tr><td><code>INV</code></td><td>Invoice</td><td>Keuangan</td></tr>
+              <tr><td><code>PAY</code></td><td>Pembayaran</td><td>Keuangan</td></tr>
+              <tr><td><code>KB</code></td><td>Kas bank</td><td>Keuangan</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Yang Sudah Layak Didemokan</h3>
+          <ul>
+            <li>Booking servis sampai work order tanpa input ulang pelanggan dan kendaraan.</li>
+            <li>Work order berisi jasa, bahan/sparepart, biaya tambahan, HPP, dan estimasi laba.</li>
+            <li>Stok keluar servis otomatis saat WO diposting.</li>
+            <li>Invoice dibuat dari WO.</li>
+            <li>Riwayat servis sebagai arsip WO selesai atau batal.</li>
+            <li>Filter, search, pagination, dan popup ringkasan pada daftar work order.</li>
+          </ul>
+
+          <h3>Catatan Tahap Berikutnya</h3>
+          <div class="warning-box">
+            Untuk bengkel body repair, tahap berikutnya yang paling bernilai adalah estimasi/quotation sebelum WO,
+            foto before/after, area kerusakan mobil, dan tahapan pekerjaan seperti bongkar, dempul, cat, poles,
+            serta QC. Fitur ini belum menjadi bagian utama demo saat ini.
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function openDoc(sectionId) {
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("doc-view").classList.remove("hidden");
+
+      var sections = document.querySelectorAll(".doc-section");
+      sections.forEach(function(section) {
+        section.classList.add("hidden");
+      });
+
+      var target = document.getElementById(sectionId);
+      if (target) {
+        target.classList.remove("hidden");
+      }
+
+      var links = document.querySelectorAll(".sidebar-link");
+      links.forEach(function(link) {
+        link.classList.remove("active");
+        if (link.getAttribute("data-target") === sectionId) {
+          link.classList.add("active");
+        }
+      });
+
+      var main = document.querySelector(".doc-main");
+      if (main) {
+        main.scrollTop = 0;
+      }
+    }
+
+    function goHome() {
+      document.getElementById("doc-view").classList.add("hidden");
+      document.getElementById("home-view").classList.remove("hidden");
+
+      var links = document.querySelectorAll(".sidebar-link");
+      links.forEach(function(link) {
+        link.classList.remove("active");
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
